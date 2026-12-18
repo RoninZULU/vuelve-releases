@@ -1,0 +1,16 @@
+# REVISADAS — webs muy visitadas que sólo una o dos listas marcaban como porno, y sin una palabra
+# en el nombre que lo diga, miradas a mano: SÍ son porno, así que entran en la lista.
+#
+# Lo contrario (las que no lo son) va a `crates/vuelve-core/data/nunca_bloquear.txt`.
+# Las candidatas salen de `python tools/adult-list/build_adult_list.py --review` → out/revisar.txt.
+# Un dominio por línea; bloquea también sus subdominios.
+
+# 18/12/2026
+all-dojki.xyz
+fotopizdy.net
+gruposdeputaria.red
+randomcum.com
+scat-movie.com
+twocum.com
+uzparno.vip
+viet69vn.at
