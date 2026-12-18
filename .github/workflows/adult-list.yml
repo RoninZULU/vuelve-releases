@@ -1,0 +1,56 @@
+# Regenera cada lunes la lista de contenido adulto de Vuelve y la sube a la release `adult-list`
+# (prerelease: nunca pasa por «la última versión», que es lo que lee el actualizador de la app).
+#
+# Si algo no cuadra (una fuente caída, una web que nunca debe caer, un cambio de tamaño
+# demasiado grande), el script sale con error y NO se publica nada: se queda la de la semana
+# anterior. GitHub avisa por correo de la ejecución fallida.
+#
+# Los ficheros de adult-list/ salen del repositorio de la app:
+#   python tools/adult-list/build_adult_list.py --sync <este repositorio>
+name: Lista de contenido adulto
+
+on:
+  schedule:
+    - cron: "17 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: adult-list
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generar la lista
+        run: python adult-list/build_adult_list.py
+
+      - name: Publicarla
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >
+          gh release upload adult-list
+          adult-list/out/adult-domains.txt adult-list/out/adult-domains.txt.gz
+          --clobber --repo "${{ github.repository }}"
+
+      # Un commit por semana con las cifras: deja constancia y mantiene vivo el repositorio
+      # (GitHub apaga las tareas programadas de un repositorio público sin actividad en 60 días).
+      - name: Anotar las cifras
+        run: |
+          cp adult-list/out/estado.json adult-list/estado.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add adult-list/estado.json
+          n=$(python -c 'import json; print(json.load(open("adult-list/estado.json"))["dominios"])')
+          git commit -m "Lista de contenido adulto: $n dominios" || exit 0
+          git push
