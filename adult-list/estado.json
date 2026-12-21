@@ -1,16 +1,16 @@
 {
-  "fecha": "2026-12-18",
-  "dominios": 1140771,
+  "fecha": "2026-12-21",
+  "dominios": 1189061,
   "fuentes": {
     "blocklistproject": 952247,
     "stevenblack": 64339,
-    "oisd": 450600,
-    "hagezi": 100855,
-    "shadowwhisperer": 217870,
-    "bonappetit": 401418,
+    "oisd": 479531,
+    "hagezi": 310658,
+    "shadowwhisperer": 217929,
+    "bonappetit": 428204,
     "ut1": 4591371
   },
-  "visitadas_sin_confirmar": 2669,
-  "mb": 21.3,
-  "mb_gz": 5.9
+  "visitadas_sin_confirmar": 2709,
+  "mb": 22.0,
+  "mb_gz": 6.1
 }
